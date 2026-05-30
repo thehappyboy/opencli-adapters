@@ -1,0 +1,29 @@
+{
+  "d.v.response.fragments[].content": {
+    "meaning": "完整回复文本",
+    "type": "string",
+    "source": "SSE 首条 data 的 v.response.fragments[0].content"
+  },
+  "d.v.response.fragments[].type": {
+    "meaning": "回复片段类型",
+    "type": "enum",
+    "values": ["think", "RESPONSE"],
+    "notes": "含 think 的为思考过程，RESPONSE 为最终回答。大小写敏感。"
+  },
+  "d.v": {
+    "meaning": "增量 token（SSE 后续行）",
+    "type": "string",
+    "source": "SSE 非首行 data 的 v",
+    "notes": "d.type 含 thinking 或 d.p 含 reasoning 时为推理内容，跳过。"
+  },
+  "model_type": {
+    "meaning": "请求模型类型",
+    "type": "enum",
+    "values": ["fast", "expert", "vision"]
+  },
+  "challenge.algorithm": {
+    "meaning": "PoW 算法",
+    "type": "enum",
+    "values": ["DeepSeekHashV1", "sha256"]
+  }
+}

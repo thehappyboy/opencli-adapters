@@ -1,0 +1,54 @@
+{
+  "chat": {
+    "url": "https://kimi.moonshot.cn/apiv2/kimi.gateway.chat.v1.ChatService/Chat",
+    "method": "POST",
+    "headers": {
+      "Authorization": "Bearer {token}",
+      "Content-Type": "application/connect+json",
+      "Connect-Protocol-Version": "1",
+      "X-Language": "zh-CN",
+      "X-Msh-Platform": "web"
+    },
+    "params": {
+      "required": ["token", "prompt"],
+      "optional": ["fileId"]
+    },
+    "response": "Connect RPC binary frames (5-byte header + JSON payload per frame)",
+    "verified_at": "2026-05-30",
+    "notes": "每次请求独立，无会话 ID 关联。流式帧：op=append/set 增量文本，op=done 结束。Authorization header 中 Bearer token 从 localStorage.getItem('access_token') 获取。Content-Type 必须是 application/connect+json 而非 application/json。"
+  },
+  "upload": {
+    "url": "https://www.kimi.com/apiv2-files/file/upload",
+    "method": "POST",
+    "headers": {
+      "Authorization": "Bearer {token}"
+    },
+    "params": {
+      "required": ["token", "file"],
+      "optional": []
+    },
+    "response": "JSON: { file: { id: 'UUID', meta: {...}, blob: {...}, parseResult: {...} } }",
+    "verified_at": "2026-05-30",
+    "notes": "必须用 apiv2-files/file/upload，不是 /api/file/upload（后者返回短 ID）。multipart/form-data，浏览器端/Node 端均可。"
+  },
+  "parseProgress": {
+    "url": "https://www.kimi.com/apiv2-files/kimi.gateway.file.v1.FileService/GetFileParseProgress",
+    "method": "POST",
+    "headers": {
+      "Authorization": "Bearer {token}",
+      "Content-Type": "application/json"
+    },
+    "params": {
+      "required": ["token", "file_ids"],
+      "optional": []
+    },
+    "response": "JSON: { progresses: [{ fileId, status: 'PROCESS_STATUS_PROCESSING|SUCCESS|FAILED' }] }",
+    "verified_at": "2026-05-30",
+    "notes": "普通 REST API，不是 Connect RPC！Content-Type 是 application/json，不加 Connect-Protocol-Version。轮询间隔 2s 左右，总超时 60s。"
+  },
+  "authEndpoint": {
+    "url": "kimi.moonshot.cn (localStorage.getItem('access_token'))",
+    "method": "CDP Runtime.evaluate",
+    "notes": "Token 是 JWT，有效期 22-25 天。写入 ~/.opencli/sites/kimi/token.cache。拿不到时提示用户在 Chrome 登录 kimi.moonshot.cn。"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "session": {
+    "url": "https://chat.deepseek.com/api/v0/chat_session/create",
+    "method": "POST",
+    "headers": { "Authorization": "Bearer {token}", "x-client-version": "2.0.0" },
+    "body": { "agentId": "chat", "modelType": "fast|expert|vision" },
+    "response": "JSON: { data: { biz_data: { chat_session: { id } } } }",
+    "verified_at": "2026-05-30"
+  },
+  "pow": {
+    "url": "https://chat.deepseek.com/api/v0/chat/create_pow_challenge",
+    "method": "POST",
+    "body": { "target_path": "/api/v0/chat/completion|/api/v0/file/upload_file" },
+    "response": "JSON: { data: { biz_data: { challenge: { algorithm, challenge, salt, difficulty, expire_at } } } }",
+    "notes": "WASM DeepSeekHashV1 或 SHA256 解 PoW，耗时 40-80ms。不同 target_path 独立 PoW。",
+    "verified_at": "2026-05-30"
+  },
+  "completion": {
+    "url": "https://chat.deepseek.com/api/v0/chat/completion",
+    "method": "POST",
+    "headers": { "x-ds-pow-response": "base64", "x-client-version": "2.0.0" },
+    "body": {
+      "chat_session_id": "<id>",
+      "model_type": "fast|expert|vision",
+      "prompt": "...",
+      "ref_file_ids": [],
+      "thinking_enabled": true,
+      "search_enabled": false
+    },
+    "response": "SSE: data: {v: {response: {fragments: [{content, type}]}}}",
+    "notes": "SSE 响应。首条含 fragments（含 think/text），后续为增量 token。FINISHED 结束。",
+    "verified_at": "2026-05-30"
+  },
+  "upload": {
+    "url": "https://chat.deepseek.com/api/v0/file/upload_file",
+    "method": "POST",
+    "headers": { "x-ds-pow-response": "base64", "x-file-size": "N" },
+    "body": "FormData (file)",
+    "response": "JSON: { data: { biz_data: { id: 'file-xxx' } } }",
+    "notes": "需要独立 PoW（target_path=/api/v0/file/upload_file）。FormData 上传，不可设 Content-Type header。",
+    "verified_at": "2026-05-30"
+  },
+  "fetchFiles": {
+    "url": "https://chat.deepseek.com/api/v0/file/fetch_files?file_ids=<id>",
+    "method": "GET",
+    "response": "JSON: { data: { biz_data: { files: [{status: 'SUCCESS'|'PROCESSING'|'FAILED'}] } } }",
+    "notes": "轮询间隔 2s，最多 30 次。",
+    "verified_at": "2026-05-30"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "delta.phase": {
+    "meaning": "SSE 回复阶段",
+    "type": "enum",
+    "values": ["think", "answer"],
+    "source": "chat completion SSE choices[0].delta.phase",
+    "notes": "think=思考过程，answer=最终回复。无 think 时直接用 answer 作为最终输出，反之亦然",
+    "verified_at": "2026-05-30"
+  },
+  "delta.content": {
+    "meaning": "回复文本增量",
+    "type": "string",
+    "source": "chat completion SSE choices[0].delta.content",
+    "notes": "增量式输出，需逐帧累加",
+    "verified_at": "2026-05-30"
+  },
+  "data.data.id": {
+    "meaning": "会话 ID",
+    "type": "string (UUID)",
+    "source": "chats/new 响应 data.id",
+    "verified_at": "2026-05-30"
+  },
+  "data.data.file_id": {
+    "meaning": "上传文件 UUID",
+    "type": "string (UUID)",
+    "source": "getstsToken 响应 data.file_id",
+    "verified_at": "2026-05-30"
+  },
+  "data.data.file_url": {
+    "meaning": "文件 OSS URL（5分钟过期）",
+    "type": "string (URL)",
+    "source": "getstsToken 响应 data.file_url",
+    "verified_at": "2026-05-30"
+  },
+  "data.data.file_path": {
+    "meaning": "OSS 对象路径",
+    "type": "string",
+    "source": "getstsToken 响应 data.file_path",
+    "notes": "用作 ali-oss store.put() 的 key",
+    "verified_at": "2026-05-30"
+  },
+  "data.data.access_key_id": {
+    "meaning": "OSS STS AccessKeyId",
+    "type": "string",
+    "source": "getstsToken 响应 data.access_key_id",
+    "verified_at": "2026-05-30"
+  },
+  "data.data.access_key_secret": {
+    "meaning": "OSS STS AccessKeySecret",
+    "type": "string",
+    "source": "getstsToken 响应 data.access_key_secret",
+    "verified_at": "2026-05-30"
+  },
+  "data.data.security_token": {
+    "meaning": "OSS STS SecurityToken",
+    "type": "string",
+    "source": "getstsToken 响应 data.security_token",
+    "verified_at": "2026-05-30"
+  }
+}

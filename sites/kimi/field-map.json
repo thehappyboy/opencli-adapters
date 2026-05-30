@@ -1,0 +1,55 @@
+{
+  "block.text.content": {
+    "meaning": "对话回复文本（增量或完整）",
+    "type": "string",
+    "source": "Connect RPC frame -> block.text.content",
+    "notes": "op=append: 增量；op=set: 完整覆盖；assistant blocks: 完整回复",
+    "verified_at": "2026-05-30"
+  },
+  "block.role": {
+    "meaning": "文本块角色",
+    "type": "string",
+    "values": ["reasoning", "assistant"],
+    "source": "Connect RPC frame -> block.role",
+    "notes": "reasoning 为思考过程，assistant 为最终回复。Kimi 非 always 区分，优先走 message.blocks 级别",
+    "verified_at": "2026-05-30"
+  },
+  "message.role": {
+    "meaning": "消息角色",
+    "type": "string",
+    "values": ["user", "assistant"],
+    "source": "Connect RPC frame -> message.role",
+    "verified_at": "2026-05-30"
+  },
+  "message.blocks[].text.content": {
+    "meaning": "完整回复文本",
+    "type": "string",
+    "source": "Connect RPC frame -> message.blocks[*].text.content",
+    "verified_at": "2026-05-30"
+  },
+  "file.id": {
+    "meaning": "上传文件 UUID",
+    "type": "string (UUID)",
+    "source": "POST /apiv2-files/file/upload -> file.id",
+    "verified_at": "2026-05-30"
+  },
+  "progresses[].status": {
+    "meaning": "文件解析进度",
+    "type": "enum",
+    "values": ["PROCESS_STATUS_PROCESSING", "PROCESS_STATUS_SUCCESS", "PROCESS_STATUS_FAILED"],
+    "source": "POST GetFileParseProgress -> progresses[0].status",
+    "verified_at": "2026-05-30"
+  },
+  "thinking": {
+    "meaning": "思考过程（adapter columns 级）",
+    "type": "string",
+    "source": "从 RPC frames 中提取的 reasoning block 内容合并",
+    "verified_at": "2026-05-30"
+  },
+  "response": {
+    "meaning": "最终回复（adapter columns 级）",
+    "type": "string",
+    "source": "从 RPC frames 中提取的 assistant block 内容合并",
+    "verified_at": "2026-05-30"
+  }
+}

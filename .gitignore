@@ -1,0 +1,17 @@
+# Token caches
+sites/kimi/token.cache
+sites/kimi/token.cache.ts
+sites/deepseek/token.cache
+sites/deepseek/token.cache.ts
+
+# Chat sessions
+sites/kimi/sessions/
+
+# macOS
+.DS_Store
+__MACOSX
+
+# Editor
+*.swp
+*.swo
+*~

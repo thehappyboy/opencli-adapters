@@ -1,0 +1,71 @@
+{
+  "sts": {
+    "url": "https://chat.qwen.ai/api/v2/files/getstsToken",
+    "method": "POST",
+    "headers": {
+      "Cookie": "qwen_session=***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "filename": "example.png",
+      "filesize": 12345,
+      "filetype": "image"
+    },
+    "response": "JSON: { data: { file_id, file_url, file_path, access_key_id, access_key_secret, security_token, bucketname, region, endpoint } }",
+    "verified_at": "2026-05-30",
+    "notes": "必须从浏览器页面调用（同源自动带 HttpOnly cookie qwen_session）。返回 STS 凭证 5 分钟有效需即刻上传。"
+  },
+  "session": {
+    "url": "https://chat.qwen.ai/api/v2/chats/new",
+    "method": "POST",
+    "headers": {
+      "Cookie": "qwen_session=***",
+      "Content-Type": "application/json",
+      "Accept": "text/event-stream"
+    },
+    "body": "{}",
+    "response": "JSON: { data: { id: '<chat_id>' } }",
+    "verified_at": "2026-05-30",
+    "notes": "返回 chat_id，后续 chat completion 需要带上 ?chat_id=<id>。"
+  },
+  "completion": {
+    "url": "https://chat.qwen.ai/api/v2/chat/completions?chat_id=<id>",
+    "method": "POST",
+    "headers": {
+      "Cookie": "qwen_session=***",
+      "Content-Type": "application/json",
+      "Accept": "text/event-stream"
+    },
+    "body": {
+      "stream": true,
+      "version": "2.1",
+      "incremental_output": true,
+      "chat_id": "<id>",
+      "chat_mode": "normal",
+      "model": "qwen3.6-plus",
+      "parent_id": null,
+      "messages": [{
+        "fid": "",
+        "role": "user",
+        "content": "prompt",
+        "files": [{
+          "id": "file_id",
+          "name": "file.png",
+          "size": 12345,
+          "type": "image",
+          "url": "https://qwen-webui-prod.oss-ap-southeast-1.aliyuncs.com/..."
+        }]
+      }]
+    },
+    "response": "SSE stream: data: {choices:[{delta:{content,phase:'think'|'answer'}}]}",
+    "verified_at": "2026-05-30",
+    "notes": "SSE 格式。phase='think' 为思考过程，phase='answer' 为最终回答。Accept 必须 text/event-stream。Auth via HttpOnly cookie qwen_session。"
+  },
+  "ossUpload": {
+    "url": "ali-oss SDK (STS 凭证驱动)",
+    "method": "ali-oss store.put(file_path, buffer, { mime })",
+    "response": "result.url = https://qwen-webui-prod.oss-ap-southeast-1.aliyuncs.com/...",
+    "verified_at": "2026-05-30",
+    "notes": "必须用 ali-oss SDK（原生 HMAC-SHA1 对 oss-accelerate 端点签名不匹配）。SDK 路径 ~/.agents/skills/zero-token/node_modules/ali-oss。如果上传过程较长（>15s），页面 CDP session 可能过期，需 page.goto 刷新。"
+  }
+}
